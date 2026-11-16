@@ -64,7 +64,7 @@ Between 2019 and 2021, the share of people working from home roughly tripled in 
 
 In 2019, almost every metro looked alike: most had somewhere between 3 and 6 percent of workers at home, which is why the gray curve is tall and narrow. By 2025, the typical metro had moved up to around 10 percent, but the bigger change is how spread out the curve became. Some metros are still near 5 percent while others are above 20 percent. The national share more than doubled over this period, from about 6 percent to about 13 percent, but that single number hides the fact that where you live now matters much more for whether you are likely to work from home.
 
-### Which metros snapped back
+### Which metros bounced back
 
 [Plot 4 (dumbbell chart of 2019 versus 2025 for the top and bottom metros) and plot 5 (heatmap of metro by year)]
 
@@ -91,14 +91,14 @@ In 2019, almost every metro looked alike: most had somewhere between 3 and 6 per
 
 All figures on this page come from the U.S. Census Bureau's American Community Survey (ACS) 1-year estimates, using the Data Profile tables for metropolitan areas. A few things are worth knowing about how the data were put together:
 
-- **Survey estimates, not counts.** The ACS surveys a sample of households each year, so every number here is an estimate with some margin of error. Estimates for smaller metros are less precise than those for large ones.
-- **Only larger metros.** 1-year estimates are published only for areas with at least 65,000 people, so the smallest metro areas are not included.
+- **Survey estimates, not counts -** The ACS surveys a sample of households each year, so every number here is an estimate with some margin of error. Estimates for smaller metros are less precise than those for large ones.
+- **Only larger metros -** 1-year estimates are published only for areas with at least 65,000 people, so the smallest metro areas are not included.
 - **No 2020.** The Census Bureau did not release standard 1-year estimates for 2020 because the pandemic disrupted data collection. Charts that show change over time skip from 2019 to 2021.
-- **Which metros are included.** Of 398 metro areas that appear in at least one year, 370 have data in every year from 2019 to 2025 and are used here. Puerto Rico was left out so that the metros match the national figures, which cover the 50 states and DC.
-- **Boundary changes.** Metro area boundaries were redrawn in 2023. Two metros that received new codes, Cleveland and Poughkeepsie, were matched to their earlier versions so each is tracked as one place, although their boundaries changed slightly. Each metro is labeled with its most recent name.
-- **Changes in 2025.** The Census Bureau changed several survey questions in 2025, including the educational attainment question, so 2025 education figures may not be directly comparable with earlier years.
-- **How the groups were made.** Groups are based on 2025 work-from-home share, so they are guaranteed to be far apart in 2025. The more meaningful comparisons are in the earlier years and in characteristics other than remote work itself.
-- **Averages.** Group averages over time are weighted by the number of workers in each metro, so larger metros count for more.
+- **Which metros are included -** Of 398 metro areas that appear in at least one year, 370 have data in every year from 2019 to 2025 and are used here. Puerto Rico was left out so that the metros match the national figures, which cover the 50 states and DC.
+- **Boundary changes -** Metro area boundaries were redrawn in 2023. Two metros that received new codes, Cleveland and Poughkeepsie, were matched to their earlier versions so each is tracked as one place, although their boundaries changed slightly. Each metro is labeled with its most recent name.
+- **Changes in 2025 -** The Census Bureau changed several survey questions in 2025, including the educational attainment question, so 2025 education figures may not be directly comparable with earlier years.
+- **How the groups were made -** Groups are based on 2025 work-from-home share, so they are guaranteed to be far apart in 2025. The more meaningful comparisons are in the earlier years and in characteristics other than remote work itself.
+- **Averages -** Group averages over time are weighted by the number of workers in each metro, so larger metros count for more.
 
 The raw data were downloaded once through the Census API and saved in the project repository so that every chart can be rebuilt without calling the API again.
 
