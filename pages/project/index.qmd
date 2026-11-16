@@ -1,115 +1,113 @@
 ---
-title: "This is the pages/project/index page title"
+title: "Who Kept Working From Home?"
+subtitle: "Comparing remote-heavy and office-heavy U.S. metro areas, 2019 to 2025"
+author: "Josh Kim"
 ---
-
-This is a Quarto website.
-
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
-
-### And a code block 
 
 ```{r, loading-libraries-and-functions}
 #| message: false
 #| warning: false
 #| include: false
 
-# libraries
+# libraries and functions
 library(here)
-library(ggplot2) 
-library(dplyr) 
-source(here::here("pages", "project", "src", "functions", "save_plot_as_png.R"))
 ```
-
 
 ```{r, getting-data}
 #| message: false
 #| warning: false
 #| include: false
 
-# call script to read clean/wrangle and write data for later use 
-source(here::here("pages", "project", "src", "data", "data_cleaning.R"))
+# The raw data were pulled once from the Census API with
+# pages/project/src/data/01_pull_acs.R and saved as .Rds files in
+# pages/project/data/. That script is not re-run here, so the page
+# rebuilds from the saved data without needing an API key.
 
-# read data
-mtcars <- readRDS(here::here("pages", "project", "data", "mtcars.Rds"))
+# Clean the saved raw data and write the cleaned files
+source(here("pages", "project", "src", "data", "02_clean_acs.R"), local = TRUE)
 ```
 
-```{r, plot-mpg-by-hp}
-#| echo: false
-#| message: false
-#| warning: false
-
-# create plot
-# recommendation: always save plots as png so that you have an easily accessible
-# plot file available for other purpose (slide, sharing, etc.); extracting plots
-# from a webpage manually is more difficult 
-# then embed the png into the webpage 
-
-p <- 
-  mtcars |>
-  ggplot(mapping = aes(x = hp, y = mpg)) +
-  geom_point()
-```
-
-```{r, saveplot-mpg}
+```{r, making-plots}
 #| message: false
 #| warning: false
 #| include: false
 
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p,
-  file_name = "mpg-by-hp.png"
-)
+# Build and save the figures as .png files in pages/project/figs/
+source(here("pages", "project", "src", "03_plots_part1.R"), local = TRUE)
 ```
 
-## Plot Header
+## Introduction
 
-![Caption Text](/pages/project/figs/mpg-by-hp.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+In 2019, about 6 percent of American workers did their jobs from home. Two years later, during the pandemic, that share had roughly tripled. Since then, many large employers have called people back to the office, and the national number has come down. But a single national number hides a lot. Remote work was never spread evenly across the country, and the return to the office has not played out the same way everywhere. This page asks a simple question: what separates the places where people kept working from home from the places where they never really did?
+
+To answer it, I compare two groups of U.S. metropolitan areas using the Census Bureau's American Community Survey. I ranked 370 metro areas by the share of workers who worked from home in 2025, the most recent year available. The top quarter, 93 metros, make up the **remote-heavy** group. The bottom quarter, 95 metros, make up the **office-heavy** group. The metros in between appear in gray for context but are not part of the comparison.
+
+Going in, I expected remote-heavy metros to be wealthier, more educated, and more expensive to live in, with more people working in professional and office jobs that can be done from a laptop. I also expected them to have seen a bigger jump in remote work during the pandemic and to have held onto more of it since. The rest of the page tests those expectations. It starts with how remote work rose and fell in each group from 2019 to 2025, then compares the groups on income, the kinds of jobs people hold, education, housing costs, and how people get to work. Where the groups turn out to be similar, the page says so too.
+
+## Part 1: How remote work rose and fell
+
+### Where the two groups are
+
+![](/pages/project/figs/fig01_map_groups.png){width=100% fig-alt="Map of the lower 48 United States showing metro areas shaded by group. Remote-heavy metros, in blue, cluster in Florida, Colorado, Arizona, the Pacific Northwest, and along the Washington DC to Boston corridor. Office-heavy metros, in orange, cluster in California's Central Valley, the Gulf Coast, and smaller metros across the Midwest and South. All other metros are shown in light gray."}
+
+The two groups are not where many people would guess. Remote-heavy metros (blue) are not just the famous tech hubs. They include Denver, Seattle, and Austin, but also much of Florida, Arizona, and the corridor running from Washington, DC, to Boston. Office-heavy metros (orange) are concentrated in California's Central Valley, along the Gulf Coast, and in smaller metros across the Midwest and South, places where more jobs are in farming, energy, manufacturing, and other work that has to be done in person. The map suggests that remote work follows two different patterns: cities built around office and professional jobs, and warmer, lower-cost places where some remote workers may have chosen to live.
+
+### The rise and fall over time
+
+![](/pages/project/figs/fig02_trend_by_group.png){width=100% fig-alt="Line chart of the share of workers who worked from home from 2019 to 2025 for remote-heavy metros, office-heavy metros, and the United States overall. All three rise sharply from 2019 to 2021, with remote-heavy metros peaking near 23 percent, the nation near 18 percent, and office-heavy metros near 8.5 percent. After 2021 the remote-heavy and national lines decline steadily, to about 16 and 13 percent in 2025, while the office-heavy line stays nearly flat at about 7 percent. A note marks that there was no 2020 data release."}
+
+Between 2019 and 2021, the share of people working from home roughly tripled in remote-heavy metros, from about 7 percent to about 23 percent, and more than doubled in office-heavy metros, from about 4 percent to about 8.5 percent. After 2021 the two groups went in different directions. Remote-heavy metros lost about a third of their pandemic peak by 2025, falling to about 16 percent, while office-heavy metros barely moved and sat at about 7 percent. In other words, the return to the office mostly happened in the places that had gone remote the most, but even after that decline, remote-heavy metros still have more than twice the work-from-home share of office-heavy ones. This was the opposite of what I expected: I thought remote-heavy metros would hold onto more of their remote work, not lose the most.
+
+### How spread out metros became
+
+![](/pages/project/figs/fig03_density_2019_2025.png){width=100% fig-alt="Two overlapping density curves showing how work-from-home shares were distributed across metro areas in 2019 and 2025. The 2019 curve is tall and narrow, peaking around 4 to 5 percent. The 2025 curve is lower and much wider, centered near 10 percent and stretching past 20 percent. Dashed vertical lines mark the national share, about 6 percent in 2019 and 13 percent in 2025."}
+
+In 2019, almost every metro looked alike: most had somewhere between 3 and 6 percent of workers at home, which is why the gray curve is tall and narrow. By 2025, the typical metro had moved up to around 10 percent, but the bigger change is how spread out the curve became. Some metros are still near 5 percent while others are above 20 percent. The national share more than doubled over this period, from about 6 percent to about 13 percent, but that single number hides the fact that where you live now matters much more for whether you are likely to work from home.
+
+### Which metros snapped back
+
+[Plot 4 (dumbbell chart of 2019 versus 2025 for the top and bottom metros) and plot 5 (heatmap of metro by year)]
+
+## Part 2: Who these metros are
+
+[Plot 6: median household income by group.]
+
+[Plot 7: occupation mix by group.]
+
+[Plot 8: how people get to work, by group.]
+
+[Plot 9: commute time by group.]
+
+## Part 3: Connecting the pieces
+
+[Plot 10: median household income versus work-from-home share.]
+
+[Plot 11: median rent versus work-from-home share.]
+
+## Summary
 
 
-## Plot Explanation
+## About the data
 
-Blah, blah, blah ...
+All figures on this page come from the U.S. Census Bureau's American Community Survey (ACS) 1-year estimates, using the Data Profile tables for metropolitan areas. A few things are worth knowing about how the data were put together:
 
+- **Survey estimates, not counts.** The ACS surveys a sample of households each year, so every number here is an estimate with some margin of error. Estimates for smaller metros are less precise than those for large ones.
+- **Only larger metros.** 1-year estimates are published only for areas with at least 65,000 people, so the smallest metro areas are not included.
+- **No 2020.** The Census Bureau did not release standard 1-year estimates for 2020 because the pandemic disrupted data collection. Charts that show change over time skip from 2019 to 2021.
+- **Which metros are included.** Of 398 metro areas that appear in at least one year, 370 have data in every year from 2019 to 2025 and are used here. Puerto Rico was left out so that the metros match the national figures, which cover the 50 states and DC.
+- **Boundary changes.** Metro area boundaries were redrawn in 2023. Two metros that received new codes, Cleveland and Poughkeepsie, were matched to their earlier versions so each is tracked as one place, although their boundaries changed slightly. Each metro is labeled with its most recent name.
+- **Changes in 2025.** The Census Bureau changed several survey questions in 2025, including the educational attainment question, so 2025 education figures may not be directly comparable with earlier years.
+- **How the groups were made.** Groups are based on 2025 work-from-home share, so they are guaranteed to be far apart in 2025. The more meaningful comparisons are in the earlier years and in characteristics other than remote work itself.
+- **Averages.** Group averages over time are weighted by the number of workers in each metro, so larger metros count for more.
 
-```{r, plot-mpg-by-wt-for-cyl}
-#| echo: false
-#| message: false
-#| warning: false
+The raw data were downloaded once through the Census API and saved in the project repository so that every chart can be rebuilt without calling the API again.
 
-# create plot for subset
-p <- 
-  mtcars |>
-  # get only 6 cylinder cars
-  filter(cyl %in% 4:6) |>
-  ggplot(mapping = aes(x = wt, y = mpg)) +
-  geom_point()
-```
+## References
 
-<!-- SAVE PLOT AS PNG -->
+U.S. Census Bureau. American Community Survey 1-year estimates, Data Profiles, 2019 and 2021–2025. Accessed through the tidycensus R package.
 
-```{r, saveplot-cyl-subset}
-#| message: false
-#| warning: false
-#| include: false
+Walker, K., & Herman, M. tidycensus: Load US Census Boundary and Attribute Data as 'tidyverse' and 'sf'-Ready Data Frames. R package.
 
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p,
-  file_name = "mpg-by-wt-for-cyl.png"
-)
-```
+## Integrity statement
 
-## Plot Header
-
-![Caption Text](/pages/project/figs/mpg-by-wt-for-cyl.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-
-## Plot Explanation
-
-Blah, blah, blah ...
+Joshua Kim

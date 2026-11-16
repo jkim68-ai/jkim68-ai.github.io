@@ -18,7 +18,7 @@ project:
     port: 1909
 
 website:
-  title: Josh Kim's Porfolio
+  title: ""
   site-url: https://jkim68-ai.github.io/
   #title: ""                        # omitted
   #site-url: https://yoursite.com   # needed for rss feed
@@ -43,13 +43,13 @@ website:
         text: Resume                 # resume page title
         
       # pages without a dropdown
-      - text: "Project Title"            # page text
+      - text: "Remote Work Project"      # page text
         href: pages/project/index.qmd    # projects listing page
-        
-      # pages with a dropdown
-      - text: "Project Title w/DD"       # page text
-        menu: 
-          - pages/project/page01.qmd     # the first page
+
+      # pages with a dropdown (not used: the project is one linear page)
+      # - text: "Project Title w/DD"       # page text
+      #   menu:
+      #     - pages/project/page01.qmd     # the first page
       # - pages/othername.qmd    # the second page
 
 
