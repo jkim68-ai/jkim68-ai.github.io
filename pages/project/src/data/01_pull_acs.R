@@ -52,7 +52,10 @@ label_patterns <- c(
 
 # Find the variable code for each label, for each year ------------------------
 find_codes <- function(year) {
-  profile_vars <- load_variables(year, "acs1/profile", cache = TRUE) |>
+  profile_vars <- load_variables(year, "acs1/profile") |>
+    # Drop the Puerto Rico versions of each table (e.g. DP02PR), which share
+    # labels with the U.S. tables but are blank for U.S. metros
+    filter(!str_detect(name, "PR_")) |>
     mutate(label_clean = str_remove_all(label, ":"))
 
   imap_dfr(label_patterns, \(pattern, short_name) {
