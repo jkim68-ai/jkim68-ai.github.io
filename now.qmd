@@ -1,20 +1,24 @@
 ---
-title: "This is my now.qmd page title"
+title: "Now"
+subtitle: "What I'm focused on right now (last updated November 2026)"
 ---
 
-This is a Quarto website.
+## School
 
-## This is a header
+I'm in the fall of my senior year at Claremont McKenna College, finishing my Data Science and Psychology coursework. I'm also working on my senior thesis, which looks at leadership development activities and how people handle leadership transitions.
 
-With content ... 
+## Projects
 
-### And a sub-header 
+I just finished [Who Kept Working From Home?](pages/project/index.qmd), a data visualization project comparing U.S. metro areas where remote work stuck with those where it never really took hold.
 
-And more content ... 
+## Work
 
+I'm building SEVA, the performance tennis apparel brand I founded, and working as a Strategy and Operations Intern at Indie Ridge, a direct-to-consumer motorcycle apparel brand.
 
-[My Now page](now.qmd)
+## Tennis
 
-[My Project page](pages/project/index.qmd)
+I'm training with the CMC varsity men's tennis team ahead of the spring season.
+
+---
 
 [Go back home](index.qmd)

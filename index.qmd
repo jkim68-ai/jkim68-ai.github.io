@@ -6,7 +6,7 @@ about:
   template: trestles
   #template: broadside
   # image details
-  image: files/profile-pic.jpg
+  image: files/profile-pic.png
   image-width: 20em            # to adjust size
   image-shape: round           # to make round
   

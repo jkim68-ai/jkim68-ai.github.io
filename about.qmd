@@ -1,13 +1,15 @@
 ---
-title: "This is the about.qmd page title"
+title: "About"
 ---
 
-This is a Quarto website.
+I'm Josh Kim, a senior at Claremont McKenna College studying Data Science and Psychology. I grew up between Hong Kong and the United States, and that mix of places shaped how I think about people, culture, and the brands they choose.
 
-## This is a header
+Most of what I work on sits where data meets consumer behavior. Psychology gives me questions about why people make the decisions they do, and data science gives me the tools to test them. Outside the classroom, I've applied that to building SEVA, a performance tennis apparel brand I founded, and to strategy and operations work at consumer brands like Indie Ridge.
 
-With content ... 
+I also play on the varsity men's tennis team at CMC, which has taught me as much about discipline and teamwork as anything in a classroom.
 
-### And a sub-header 
+## About this site
 
-And more content ... 
+This site collects my background and my data projects. It's built with [Quarto](https://quarto.org/) and R, and every chart in my projects is made from code and data stored in the site's [GitHub repository](https://github.com/jkim68-ai/jkim68-ai.github.io), so the work can be checked and reproduced.
+
+Featured project: [Who Kept Working From Home?](pages/project/index.qmd), a comparison of remote-heavy and office-heavy U.S. metro areas from 2019 to 2025 using Census data.

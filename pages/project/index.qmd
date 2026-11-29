@@ -34,6 +34,7 @@ source(here("pages", "project", "src", "data", "02_clean_acs.R"), local = TRUE)
 
 # Build and save the figures as .png files in pages/project/figs/
 source(here("pages", "project", "src", "03_plots_part1.R"), local = TRUE)
+source(here("pages", "project", "src", "04_plots_part2_and_3.R"), local = TRUE)
 ```
 
 ## Introduction
@@ -66,25 +67,67 @@ In 2019, almost every metro looked alike: most had somewhere between 3 and 6 per
 
 ### Which metros bounced back
 
-[Plot 4 (dumbbell chart of 2019 versus 2025 for the top and bottom metros) and plot 5 (heatmap of metro by year)]
+![](/pages/project/figs/fig04_dumbbell_2021_2025.png){width=100% fig-alt="Dumbbell chart comparing the 2021 and 2025 work-from-home share for the 15 largest remote-heavy metros. Every metro's 2025 value, in blue, is lower than its 2021 value, in gray. The largest drops are in San Francisco, from about 35 to 18 percent, Washington, from about 33 to 17 percent, and Seattle, from about 31 to 18 percent. The smallest drops are in Tampa, from about 21 to 19 percent, and Miami, from about 16 to 14 percent. Denver has the highest 2025 share at about 21 percent. Small error bars on the 2025 points show margins of error of about half a percentage point."}
+
+Looking at the 15 largest remote-heavy metros, every single one has a lower work-from-home share in 2025 than in 2021. The size of the drop varies a lot. San Francisco and Washington, DC, each lost about half of their remote workers, falling from roughly a third of all workers to about 17 or 18 percent. Tampa and Miami, on the other hand, barely changed. The error bars on the 2025 points are small, so these drops are real changes rather than survey noise.
+
+![](/pages/project/figs/fig05_heatmap_largest.png){width=100% fig-alt="Heatmap of the work-from-home share from 2019 to 2025 for the 25 largest U.S. metros, with darker blue meaning a higher share. Rows are ordered from the biggest drop since 2021 at the top to the smallest at the bottom. San Francisco, Washington, Seattle, and Boston are at the top, with 2021 values between 27 and 35 percent that fall to between 16 and 18 percent by 2025. Miami, Tampa, and Orlando are at the bottom, with 2021 values between 16 and 21 percent that stay nearly the same through 2025. Every metro was between 4 and 10 percent in 2019. Metro names are colored by group: most are remote-heavy, a few such as New York, Detroit, Houston, and Riverside are in the middle group, and none of the 25 largest metros are office-heavy."}
+
+The heatmap shows the same pattern across all 25 of the country's largest metros. In 2019 every one of them sat between 4 and 10 percent. In 2021 they all jumped, but the metros with the biggest jumps, like San Francisco, Washington, and Seattle, are also the ones that fell the most afterward. Florida metros like Miami, Tampa, and Orlando had smaller spikes but have stayed close to their 2021 levels ever since, which suggests remote workers there are staying put. It is also worth noting that none of the 25 largest metros is office-heavy: big cities are either remote-heavy or in the middle.
 
 ## Part 2: Who these metros are
 
-[Plot 6: median household income by group.]
+### Income
 
-[Plot 7: occupation mix by group.]
+![](/pages/project/figs/fig06_income_box.png){width=100% fig-alt="Box plot comparing median household income across metros in 2025. The remote-heavy box is centered around 89,000 dollars, with the middle half of metros between about 80,000 and 101,000 dollars and a range from about 54,000 to 136,000 dollars. The office-heavy box is centered around 69,000 dollars, with the middle half between about 65,000 and 75,000 dollars and a few high outliers above 90,000 dollars."}
 
-[Plot 8: how people get to work, by group.]
+The typical remote-heavy metro has a median household income of about \$89,000, compared with about \$69,000 in the typical office-heavy metro, a gap of roughly \$20,000. The boxes barely overlap: three quarters of remote-heavy metros earn more than almost three quarters of office-heavy ones. Remote-heavy metros also vary more, ranging from about \$54,000 to more than \$130,000, while office-heavy metros are bunched closely together.
 
-[Plot 9: commute time by group.]
+### Jobs and education
+
+![](/pages/project/figs/fig09_jobs_education.png){width=100% fig-alt="Grouped bar chart comparing the median metro in each group in 2025. For adults 25 and older with a bachelor's degree or higher, remote-heavy metros are at 42 percent and office-heavy metros at 24 percent. For workers in management, business, science, and arts jobs, remote-heavy metros are at 45 percent and office-heavy metros at 35 percent."}
+
+This chart points to the likely reason behind the income gap. In the typical remote-heavy metro, 42 percent of adults have at least a bachelor's degree, compared with 24 percent in the typical office-heavy metro. Remote-heavy metros also have more people in management, business, science, and arts jobs, 45 percent versus 35 percent. These are the kinds of jobs that can be done from a laptop, which helps explain why these places could go remote in the first place. The education question changed slightly in 2025, but the gap is large enough that it would not change the picture.
+
+### Getting to work
+
+![](/pages/project/figs/fig07_commute_mode.png){width=100% fig-alt="Stacked horizontal bar chart showing how workers got to work in 2025. In remote-heavy metros, 16 percent worked from home, 67 percent drove alone, and 8 percent carpooled, with small shares taking transit, walking, or using other means. In office-heavy metros, 7 percent worked from home, 78 percent drove alone, and 10 percent carpooled, with very small shares for the rest."}
+
+Even in remote-heavy metros, driving alone is by far the most common way to get to work: about two thirds of workers do it, compared with almost four in five in office-heavy metros. The main difference is that remote-heavy metros swap some of that driving for working from home. Public transit is small in both groups, but it is more common in remote-heavy metros, at about 4 percent of workers compared with less than 1 percent in office-heavy ones.
+
+### Commute time
+
+![](/pages/project/figs/fig08_commute_time.png){width=100% fig-alt="Violin plot of the average one-way commute time across metros in 2025. The remote-heavy shape is centered around 25 minutes and ranges from about 18 to 34 minutes, with a median of 25.8 minutes. The office-heavy shape is centered around 23 minutes and ranges from about 16 to 31 minutes, with a median of 22.8 minutes. The two shapes overlap for most of their range."}
+
+For the people who still commute, trips are a little longer in remote-heavy metros: about 26 minutes one way in the typical metro, compared with about 23 minutes in office-heavy metros. Three minutes is a small difference, and the two shapes overlap for most of their range, so plenty of office-heavy metros have longer commutes than plenty of remote-heavy ones. This is one of the places where the two groups are more alike than different. One possible reason for the gap is that remote-heavy metros tend to be larger and more expensive, which can push people to live farther from work.
+
+### Housing costs
+
+![](/pages/project/figs/fig11_rent_box.png){width=100% fig-alt="Box plot comparing median monthly gross rent across metros in 2025. The remote-heavy box is centered around 1,685 dollars, with the middle half of metros between about 1,480 and 1,875 dollars and a range up to about 2,480 dollars. The office-heavy box is centered around 1,130 dollars, with the middle half between about 1,000 and 1,280 dollars and a few outliers above 1,750 dollars."}
+
+Living in a remote-heavy metro costs a lot more. The typical remote-heavy metro has a median rent of about \$1,685 a month, compared with about \$1,130 in the typical office-heavy metro, a difference of more than \$550 a month. The rent gap is proportionally even larger than the income gap. This is one area where office-heavy metros clearly come out ahead: they are much more affordable places to live.
+
+### Age
+
+![](/pages/project/figs/fig12_age_density.png){width=100% fig-alt="Two overlapping density curves showing the distribution of median age across metros in 2025. Both curves peak around 39 to 40 years and overlap almost completely. The office-heavy curve extends a little further toward younger ages in the low to mid 30s. The remote-heavy curve has a long right tail reaching median ages of 55 to 60, which the subtitle identifies as retirement areas in Florida, Arizona, and Cape Cod."}
+
+On age, the two groups are almost the same. The typical metro in both groups has a median age close to 40, and the two curves overlap almost completely. The one difference is the long tail on the right side of the remote-heavy curve. These are retirement destinations like Punta Gorda and Homosassa Springs in Florida and Barnstable Town on Cape Cod, where the median resident is 55 to 60 years old. In places like these, a high work-from-home share may partly reflect older, semi-retired workers and people who moved there because they could work remotely.
 
 ## Part 3: Connecting the pieces
 
-[Plot 10: median household income versus work-from-home share.]
+![](/pages/project/figs/fig10_income_scatter.png){width=100% fig-alt="Scatterplot of median household income against work-from-home share for all 370 metros in 2025, with dots sized by number of workers and colored by group. A trend line with a shaded confidence band slopes upward, and the correlation is 0.54. Blue remote-heavy metros sit mostly in the upper part of the chart and orange office-heavy metros cluster in the lower left, below about 70,000 to 80,000 dollars in income and 8 percent work from home. Labeled metros include Boulder, Raleigh, and Austin at the top with work-from-home shares above 21 percent; New York, Los Angeles, Chicago, Houston, Dallas, and Atlanta in the middle; and Vineland, Carson City, and Grand Island at the bottom below 4 percent. San Jose is labeled far to the right, with the highest income of any metro at about 166,000 dollars but a work-from-home share of only about 13 percent, below the trend line."}
 
-[Plot 11: median rent versus work-from-home share.]
+Putting all 370 metros on one chart shows that income and remote work move together: richer metros tend to have more people working from home, with a correlation of 0.54. That is a moderate relationship, not a perfect one. Some metros sit well above the line, like Boulder, Raleigh, and Austin, where more than a fifth of workers are remote, and several of the biggest cities, like New York and Los Angeles, sit below it despite high incomes. The clearest exception is San Jose, the heart of Silicon Valley: it has the highest median household income of any metro, about \$166,000, yet only about 13 percent of its workers were remote in 2025, putting it in the middle group rather than the remote-heavy one. Income alone does not explain remote work, but the type of jobs a metro has, which income partly reflects, seems to matter a lot.
 
 ## Summary
+
+Remote-heavy and office-heavy metros differ most on money and jobs. Compared with office-heavy metros, the typical remote-heavy metro earns about \$20,000 more per household, has nearly twice the share of college graduates, has more people in professional and office jobs, and pays more than \$550 more in monthly rent. These differences fit together: places full of jobs that can be done from a laptop tend to pay more, attract more college graduates, and cost more to live in.
+
+The two groups overlap more than I expected in a few areas. Their median ages are nearly identical, their commute times differ by only about three minutes, and in both groups most people still drive to work alone. Remote work changed how some people work, but it did not turn remote-heavy metros into completely different kinds of places.
+
+Each side also comes out ahead in its own way. Remote-heavy metros offer higher incomes and more flexibility, with about one in six workers still at home in 2025. Office-heavy metros are far more affordable, have slightly shorter commutes, and were more stable: their work-from-home share barely changed after 2021, while remote-heavy metros lost about a third of their pandemic peak.
+
+The biggest surprise was that last point. I expected the places that went most remote to hold onto it best. Instead, the return to the office hit them hardest, especially big, expensive metros like San Francisco and Washington, DC, while some warmer, lower-cost metros like Tampa and Miami barely changed. Even after that decline, though, remote-heavy metros still have more than twice the work-from-home share of office-heavy ones. The pandemic did not make remote work universal, but it did leave a lasting divide between places where it stuck and places where it never really arrived.
 
 
 ## About the data
@@ -93,12 +136,13 @@ All figures on this page come from the U.S. Census Bureau's American Community S
 
 - **Survey estimates, not counts -** The ACS surveys a sample of households each year, so every number here is an estimate with some margin of error. Estimates for smaller metros are less precise than those for large ones.
 - **Only larger metros -** 1-year estimates are published only for areas with at least 65,000 people, so the smallest metro areas are not included.
-- **No 2020.** The Census Bureau did not release standard 1-year estimates for 2020 because the pandemic disrupted data collection. Charts that show change over time skip from 2019 to 2021.
+- **No 2020 -** The Census Bureau did not release standard 1-year estimates for 2020 because the pandemic disrupted data collection. Charts that show change over time skip from 2019 to 2021.
 - **Which metros are included -** Of 398 metro areas that appear in at least one year, 370 have data in every year from 2019 to 2025 and are used here. Puerto Rico was left out so that the metros match the national figures, which cover the 50 states and DC.
 - **Boundary changes -** Metro area boundaries were redrawn in 2023. Two metros that received new codes, Cleveland and Poughkeepsie, were matched to their earlier versions so each is tracked as one place, although their boundaries changed slightly. Each metro is labeled with its most recent name.
 - **Changes in 2025 -** The Census Bureau changed several survey questions in 2025, including the educational attainment question, so 2025 education figures may not be directly comparable with earlier years.
 - **How the groups were made -** Groups are based on 2025 work-from-home share, so they are guaranteed to be far apart in 2025. The more meaningful comparisons are in the earlier years and in characteristics other than remote work itself.
-- **Averages -** Group averages over time are weighted by the number of workers in each metro, so larger metros count for more.
+- **Averages -** Group averages over time and the commute-mode shares are weighted by the number of workers in each metro, so larger metros count for more. Group comparisons of income, rent, education, jobs, commute time, and age use the median metro in each group.
+- **Uncertainty -** Error bars in the dumbbell chart show the Census Bureau's 90 percent margin of error, and the shaded band on the scatterplot shows a 95 percent confidence interval for the trend line.
 
 The raw data were downloaded once through the Census API and saved in the project repository so that every chart can be rebuilt without calling the API again.
 
@@ -108,6 +152,15 @@ U.S. Census Bureau. American Community Survey 1-year estimates, Data Profiles, 2
 
 Walker, K., & Herman, M. tidycensus: Load US Census Boundary and Attribute Data as 'tidyverse' and 'sf'-Ready Data Frames. R package.
 
-## Integrity statement
+Walker, K. tigris: Load Census TIGER/Line Shapefiles. R package. Used for the state outlines on the map.
 
-Joshua Kim
+### Readings that guided the design
+
+McNutt, A., Kindlmann, G., & Correll, M. (2020). Surfacing visualization mirages. *Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems*. This paper's point that summary charts can hide the variation underneath them is why the page does not stop at group averages: the density, dumbbell, heatmap, and scatterplot charts show individual metros alongside the group comparisons.
+
+Pandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., & Bertini, E. (2015). How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques. *Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems*. This paper's findings on truncated axes guided the decision to start the trend chart's vertical axis at zero, so the size of the 2021 spike is not exaggerated.
+
+Wilke, C. O. (2019). *Fundamentals of Data Visualization*. O'Reilly Media. Chapter 19, "Common pitfalls of color use," guided the choice of a blue and orange pair that stays distinguishable for colorblind readers, with gray for context.
+
+## Integrity statement
+I, Joshua Kim hereby state that I completed this project without any outside help.
