@@ -249,26 +249,31 @@ label_color <- c("Remote-heavy" = remote_col, "Middle" = "grey40",
 
 heat <- metro_clean |>
   filter(GEOID %in% largest) |>
+  select(GEOID, NAME, group, year, wfh_share) |>
+  # Add an empty 2020 column so the missing year is visible, not hidden
+  complete(nesting(GEOID, NAME, group), year = 2019:2025) |>
   left_join(select(metro_groups, GEOID, wfh_change_peak_2025), by = "GEOID") |>
   mutate(
     metro_label = glue::glue("<span style='color:{label_color[as.character(group)]}'>{short_name(NAME)}</span>"),
     metro_label = fct_reorder(metro_label, -wfh_change_peak_2025),
-    year = factor(year)
+    year        = factor(year),
+    cell_label  = if_else(is.na(wfh_share), "—", percent(wfh_share, accuracy = 1)),
+    dark_tile   = coalesce(wfh_share > 0.2, FALSE)
   )
 
 fig05 <- ggplot(heat, aes(x = year, y = metro_label, fill = wfh_share)) +
   geom_tile(color = "white", linewidth = 0.6) +
-  geom_text(aes(label = percent(wfh_share, accuracy = 1),
-                color = wfh_share > 0.2), size = 3) +
+  geom_text(aes(label = cell_label, color = dark_tile), size = 3) +
   scale_fill_distiller(palette = "Blues", direction = 1,
-                       labels = label_percent(accuracy = 1)) +
+                       labels = label_percent(accuracy = 1),
+                       na.value = "grey95") +
   scale_color_manual(values = c("TRUE" = "white", "FALSE" = "grey20"),
                      guide = "none") +
   labs(
     title    = "In the biggest metros, the drop since 2021 ranges from steep to almost none",
     subtitle = glue::glue("Work-from-home share, 25 largest metros. Rows ordered from biggest drop since 2021 (top) to smallest.<br>Names colored by group: {remote_txt} or <b style='color:grey40'>middle</b>. None of the 25 largest metros are office-heavy."),
     x = NULL, y = NULL,
-    caption  = "Source: U.S. Census Bureau, ACS 1-year estimates. No standard 2020 release."
+    caption  = "Source: U.S. Census Bureau, ACS 1-year estimates. The 2020 column is blank: no standard 2020 release."
   ) +
   theme(
     axis.text.y.left = element_markdown(),

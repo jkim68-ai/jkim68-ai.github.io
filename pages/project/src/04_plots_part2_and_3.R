@@ -172,12 +172,16 @@ commute_labels <- set_names(
 
 fig08 <- ggplot(groups_2025, aes(group, mean_commute_min, fill = group)) +
   geom_violin(alpha = 0.75, color = NA) +
+  # Black bar marks each group's median metro
+  stat_summary(fun = median, fun.min = median, fun.max = median,
+               geom = "crossbar", width = 0.35, color = "grey15",
+               fill = NA, linewidth = 0.6) +
   scale_fill_manual(values = group_colors) +
   scale_x_discrete(labels = commute_labels) +
   scale_y_continuous(labels = \(x) paste(x, "min")) +
   labs(
     title    = glue::glue("Commutes run about 3 minutes longer in {remote_txt} metros"),
-    subtitle = "Average one-way travel time to work among people who still commute, by metro, 2025.<br>The two groups overlap heavily.",
+    subtitle = "Average one-way travel time to work among people who still commute, by metro, 2025.<br>The black bar marks each group's median. The two groups overlap heavily.",
     x = NULL, y = NULL,
     caption  = source_note
   )
@@ -201,7 +205,7 @@ fig09 <- ggplot(jobs_edu, aes(x = measure, y = share, fill = group)) +
   geom_col(position = position_dodge(width = 0.75), width = 0.7) +
   geom_label(aes(label = percent(share, accuracy = 1)),
              position = position_dodge(width = 0.75), vjust = -0.3,
-             fill = "white", label.size = 0, size = 3.8) +
+             fill = "white", linewidth = 0, size = 3.8) +
   scale_fill_manual(values = group_colors) +
   scale_y_continuous(labels = label_percent(accuracy = 1),
                      expand = expansion(mult = c(0, 0.12))) +
