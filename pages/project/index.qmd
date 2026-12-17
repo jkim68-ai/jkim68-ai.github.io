@@ -184,4 +184,4 @@ Wilke, C. O. (2019). *Fundamentals of data visualization*, chapter "Mapping data
 Xiong, C., van Weelden, L., & Franconeri, S. (2020). The curse of knowledge in visual data communication. *IEEE Transactions on Visualization and Computer Graphics, 26*(10), 3051–3062. Viewers don't automatically see what the designer sees, which is another reason each chart's title states its takeaway.
 
 ## Integrity statement
-I, Joshua Kim hereby state that I completed this project without any outside help.
+I, Joshua Kim hereby state that I completed this project without any outside help aside from the approved AI usage.
